@@ -1,6 +1,6 @@
 [project]
 name = "adetailer"
-description = "An object detection and auto-mask extension for stable diffusion webui."
+description = "Standalone face/hand/body detection and masking for Stable Diffusion pipelines."
 authors = [{ name = "dowon", email = "ks2515@naver.com" }]
 requires-python = ">=3.9"
 readme = "README.md"
@@ -8,15 +8,18 @@ license = { text = "AGPL-3.0" }
 dependencies = [
     "ultralytics>=8.2",
     "mediapipe>=0.10.13",
-    "pydantic<3",
-    "rich>=13",
-    "huggingface_hub",
+    "pillow>=9.0",
+    "numpy>=1.20",
+    "opencv-python>=4.5",
+    "torchvision>=0.14",
 ]
 keywords = [
     "stable-diffusion",
-    "stable-diffusion-webui",
     "adetailer",
+    "face-detection",
+    "inpainting",
     "ultralytics",
+    "mediapipe",
 ]
 classifiers = [
     "License :: OSI Approved :: GNU Affero General Public License v3",
@@ -28,8 +31,8 @@ dynamic = ["version"]
 repository = "https://github.com/Bing-su/adetailer"
 
 [project.optional-dependencies]
-dev = ["ruff", "pre-commit", "devtools"]
-test = ["pytest", "hypothesis"]
+dev = ["ruff", "pre-commit"]
+test = ["pytest"]
 
 [build-system]
 requires = ["hatchling"]

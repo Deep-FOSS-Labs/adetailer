@@ -9,8 +9,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageChops
 
-from adetailer.args import MASK_MERGE_INVERT
-from adetailer.common import PredictOutput, ensure_pil_image
+from adetailer.core.common import PredictOutput, ensure_pil_image
 
 
 class SortBy(IntEnum):
@@ -25,6 +24,7 @@ class MergeInvert(IntEnum):
     MERGE = 1
     MERGE_INVERT = 2
 
+MASK_MERGE_INVERT = ["None", "Merge", "Merge and Invert"]
 
 T = TypeVar("T", int, float)
 
