@@ -51,7 +51,7 @@ from adetailer.core.mask import (
 )
 
 # Import our model management
-from models import DetectionModel, ModelManager
+from adetailer.models import DetectionModel, ModelManager, DetectionResult, ADetailerConfig
 
 try:
     from stable_diffusion_cpp import StableDiffusion
@@ -62,7 +62,6 @@ except ImportError:
     )
 
 logger: logging.Logger = logging.getLogger(__name__)
-from models import ADetailerConfig, DetectionResult
 
 class ADetailer:
     """
